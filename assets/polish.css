@@ -1,0 +1,13 @@
+.photo-orbit{position:fixed;left:0;top:0;width:36px;height:36px;z-index:90;pointer-events:none;opacity:0;transition:opacity .2s ease;mix-blend-mode:difference;}
+.photo-orbit.visible{opacity:.8;}
+.photo-orbit::before,.photo-orbit::after{content:"";position:absolute;inset:0;border:1px solid #fff4dc;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;}
+.photo-orbit::after{inset:7px;transform:rotate(170deg);opacity:.55;}
+.photo-orbit.visible::before{animation:orbitTurn 4s linear infinite;}
+@keyframes orbitTurn{to{transform:rotate(360deg);}}
+@keyframes bookingStepIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:no-preference){
+ .wizard-step:not([hidden]){animation:bookingStepIn .32s cubic-bezier(.22,1,.36,1) both;}
+ .booking-wizard .dish-options label,.location-options label{transition:border-color .2s,background-color .2s;}
+ .btn:active{transform:translateY(0) scale(.985);}
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.photo-orbit{display:none!important;}}
